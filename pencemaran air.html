@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔬</text></svg>">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VIRLAB Pencemaran Air</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        /* BACKGROUND */
+        .bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15,23,42,0.6), rgba(15,23,42,0.95)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            animation: slowZoom 20s infinite alternate;
+        }
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+            color: #cbd5e1;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-btn:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateX(-5px);
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        /* TITLE */
+        .title {
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .title h1 {
+            font-size: clamp(35px, 5vw, 55px);
+            line-height: 1.1;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+        /* MAIN CARD */
+        .main-card {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 35px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .section-title {
+            color: #e2e8f0;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.05);
+            color: #f1f5f9;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: rgba(56, 189, 248, 0.15);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        /* TABLE */
+        .table-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 25px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 35px;
+        }
+
+        .table-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #38bdf8;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+            width: 50%;
+        }
+
+        th {
+            background: rgba(56, 189, 248, 0.2);
+            color: #e0f2fe;
+            font-weight: 600;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        td {
+            background: rgba(255,255,255,0.02);
+            color: #cbd5e1;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* RIVER */
+        .river {
+            width: 100%;
+            height: 350px;
+            margin-top: 35px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+            box-shadow: inset 0 20px 50px rgba(0,0,0,0.4);
+            transition: all 1.5s ease;
+        }
+
+        /* WATER WAVES */
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 40%;
+            animation: wave 12s linear infinite;
+            filter: blur(4px);
+        }
+
+        .wave:nth-child(1) { top: 20px; }
+        .wave:nth-child(2) { top: 100px; animation-duration: 18s; animation-direction: reverse; background: rgba(0,0,0,0.1); }
+
+        @keyframes wave {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* FISH */
+        .fish {
+            position: absolute;
+            font-size: 45px;
+            animation: swim 20s linear infinite;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+            transition: 1s ease;
+        }
+
+        .f1 { top: 50px; animation-delay: 0s; }
+        .f2 { top: 130px; animation-delay: -4s; }
+        .f3 { top: 220px; animation-delay: -8s; }
+        .f4 { top: 80px; animation-delay: -12s; }
+        .f5 { top: 180px; animation-delay: -16s; }
+
+        @keyframes swim {
+            from { left: 110%; }
+            to { left: -20%; }
+        }
+
+        /* PLANTS */
+        .plant {
+            position: absolute;
+            bottom: -5px;
+            font-size: 55px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+            transform-origin: bottom;
+            animation: sway 4s ease-in-out infinite alternate;
+            transition: 1s ease;
+        }
+
+        .p1 { left: 8%; animation-delay: 0s; }
+        .p2 { left: 28%; animation-delay: 1s; }
+        .p3 { left: 48%; animation-delay: 0.5s; }
+        .p4 { left: 68%; animation-delay: 1.5s; }
+        .p5 { left: 88%; animation-delay: 0.2s; }
+        
+        @keyframes sway {
+            from { transform: rotate(-12deg) skewX(-5deg); }
+            to { transform: rotate(12deg) skewX(5deg); }
+        }
+        .plant {
+            font-size: 60px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.6));
+            transform-origin: bottom center;
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+
+        /* INFO */
+        .info-box {
+            margin-top: 35px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.05));
+            border-left: 4px solid #38bdf8;
+            color: #f8fafc;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.6;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: 0.5s;
+        }
+
+        /* EFFECTS */
+        .polluted {
+            background: linear-gradient(180deg, #334155 0%, #0f172a 100%) !important;
+            box-shadow: inset 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        
+        
+        .foam {
+            background: linear-gradient(180deg, #94a3b8 0%, #475569 100%) !important;
+        }
+
+
+
+        .green {
+            background: linear-gradient(180deg, #166534 0%, #064e3b 100%) !important;
+        }
+
+        .plastic {
+            background: linear-gradient(180deg, #475569 0%, #1e293b 100%) !important;
+        }
+
+        .dead {
+            transform: rotate(180deg) translateY(-20px) !important;
+            opacity: 0.5;
+            filter: grayscale(1) !important;
+            animation-play-state: paused;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media(max-width: 600px) {
+            .main-card { padding: 25px; }
+            .button-group { grid-template-columns: 1fr; }
+            .table-box { padding: 15px; }
+            th, td { font-size: 14px; padding: 12px; }
+        }
+
+        /* NEW POLLUTION CSS */
+        /* FORCE CONTAINERS TO NEVER BLOCK CLICKS, ONLY THEIR CHILDREN CAN */
+        .foam-bubbles, .plastic-waste, .toxic-waste { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            top: 0; 
+            left: 0; 
+            pointer-events: none !important; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: opacity 1s ease, visibility 1s ease; 
+            z-index: 20; 
+        }
+        .pestisida-gas { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            top: 0; 
+            left: 0; 
+            pointer-events: none !important; 
+            opacity: 0; 
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s ease; 
+            z-index: 10; 
+        }
+        
+        /* ACTIVE STATES */
+        .active-pollution { 
+            opacity: 1 !important; 
+            visibility: visible !important; 
+        }
+        .active-pollution.pestisida-gas { pointer-events: auto !important; z-index: 30 !important; }
+        
+        /* CHILDREN - MUST ALWAYS BE CLICKABLE AND AT THE VERY TOP */
+        .bubble, .trash-item, .barrel-air { pointer-events: auto !important; z-index: 50 !important; position: absolute; }
+        /* RISING BUBBLES COMBINED ANIMATION */
+        .bubble { 
+            position: absolute; 
+            font-size: 45px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.8);
+            animation: rise 4s infinite ease-in, dangerPulse 2s infinite ease-in-out; 
+        }
+        .b1 { left: 20%; bottom: -40px; animation-delay: 0s; }
+        .b2 { left: 40%; bottom: -40px; animation-delay: 1s; }
+        .b3 { left: 60%; bottom: -40px; animation-delay: 2s; }
+        .b4 { left: 80%; bottom: -40px; animation-delay: 0.5s; }
+        .b5 { left: 50%; bottom: -40px; animation-delay: 1.5s; }
+        @keyframes rise { 
+            0% { transform: translateY(0) translateX(0) scale(0.8) rotate(0deg); opacity: 0; } 
+            30% { transform: translateY(-100px) translateX(15px) scale(1) rotate(10deg); opacity: 1; }
+            60% { transform: translateY(-200px) translateX(-15px) scale(1.1) rotate(-10deg); opacity: 1; }
+            100% { transform: translateY(-350px) translateX(10px) scale(1.2) rotate(15deg); opacity: 0; } 
+        }
+        .trash-item, .barrel-air { position: absolute; font-size: 40px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.4)); animation: float-trash 6s infinite alternate ease-in-out; }
+        .t1 { top: 30px; left: 20%; animation-delay: 0s; }
+        .t2 { top: 60px; left: 50%; animation-delay: 1s; }
+        .t3 { top: 40px; left: 80%; animation-delay: 2s; }
+        .br1 { top: 30%; left: 25%; font-size: 60px; animation: float-trash 6s infinite alternate ease-in-out; }
+        .br2 { top: 45%; left: 55%; font-size: 50px; animation: float-trash 5s infinite alternate ease-in-out 0.5s; }
+        .br3 { top: 35%; left: 85%; font-size: 70px; animation: float-trash 7s infinite alternate ease-in-out 1s; }
+        @keyframes float-trash { 0% { transform: translateY(0) rotate(-10deg); } 100% { transform: translateY(20px) rotate(10deg); } }
+        @keyframes sink { 0% { transform: translateY(-200px) rotate(0deg); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(0) rotate(15deg); opacity: 1; } }
+        .pestisida-gas { background: radial-gradient(circle at center, rgba(74, 222, 128, 0.4) 0%, transparent 70%); filter: blur(20px); }
+        .pestisida-gas.active-pollution { animation: pulse-gas 3s infinite alternate; }
+        .p-item { position: absolute; font-size: 40px; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.6)); animation: float-trash 5s infinite alternate ease-in-out; }
+        .pi1 { top: 50px; left: 30%; animation-delay: 0.5s; }
+        .pi2 { top: 20px; left: 60%; animation-delay: 1.5s; }
+        .pi3 { top: 40px; left: 15%; animation-delay: 0s; }
+        @keyframes pulse-gas { from { transform: scale(1); opacity: 0.5; } to { transform: scale(1.2); opacity: 1; } }
+    
+    /* INTERACTIVE CSS */
+    .ripple { position: fixed; border-radius: 50%; transform: scale(0); animation: ripple-anim 0.6s linear; background: rgba(255, 255, 255, 0.4); pointer-events: none; z-index: 9999; }
+    @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+    .floating-text { position: fixed; font-weight: bold; font-size: 18px; pointer-events: none; animation: floatUp 1s ease-out forwards; z-index: 10000; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+    @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-50px) scale(1.3); opacity: 0; } }
+    /* Cursor hints */
+    .fish, .plant, .tree, .city, .factory, .sun, .cloud, .car { cursor: pointer; transition: filter 0.3s; }
+    .fish:hover, .plant:hover, .tree:hover, .city:hover, .factory:hover, .sun:hover, .cloud:hover, .car:hover { filter: drop-shadow(0 0 10px rgba(255,255,255,0.8)) brightness(1.2); }
+
+    
+    
+    /* GAME CSS */
+    
+    .health-bar-text { font-size: 16px; font-weight: 600; color: #f8fafc; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .health-bar-bg { width: 100%; height: 20px; background: rgba(0,0,0,0.5); border-radius: 10px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+    .health-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ef4444 0%, #eab308 50%, #22c55e 100%); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 15px rgba(34, 197, 94, 0.6); }
+    
+    
+        .game-hint { 
+        text-align: center; 
+        font-size: 15px; 
+        color: #ffffff; 
+        background: linear-gradient(135deg, #f59e0b, #ea580c); 
+        padding: 12px 25px; 
+        border-radius: 50px; 
+        margin: 20px auto; 
+        font-weight: 800; 
+        animation: bounceHint 2s infinite; 
+        display: none; 
+        box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4); 
+        border: 3px solid rgba(255,255,255,0.3); 
+        max-width: fit-content;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    @keyframes bounceHint { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); box-shadow: 0 15px 35px rgba(249, 115, 22, 0.6); } }
+    .clickable-pollution { pointer-events: auto !important; cursor: crosshair !important; transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); animation: dangerPulse 2s infinite ease-in-out; }
+    @keyframes dangerPulse { 0%, 100% { filter: drop-shadow(0 0 2px red); } 50% { filter: drop-shadow(0 0 15px red) brightness(1.2); } }
+    .clickable-pollution:hover { filter: drop-shadow(0 0 25px white) brightness(1.5) !important; z-index: 100; }
+    
+    /* JUICE EFFECTS */
+    .particle { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 10001; animation: explode 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; box-shadow: 0 0 5px currentColor; }
+    @keyframes explode { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--vx), var(--vy)) scale(0); opacity: 0; } }
+    .confetti { position: fixed; width: 12px; height: 12px; z-index: 10002; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+    
+
+
+    /* ULTIMATE GAME ENGINE STYLES */
+    .health-bar-container { width: 100%; margin-bottom: 20px; text-align: left; }
+    .health-bar-text { font-size: 16px; font-weight: 600; color: #f8fafc; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .health-bar-bg { width: 100%; height: 20px; background: rgba(0,0,0,0.5); border-radius: 10px; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+    .health-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ef4444 0%, #eab308 50%, #22c55e 100%); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 15px rgba(34, 197, 94, 0.6); }
+    .hp-low { background: linear-gradient(90deg, #7f1d1d 0%, #ef4444 100%); box-shadow: 0 0 15px rgba(239, 68, 68, 0.8); }
+    .hp-mid { background: linear-gradient(90deg, #b45309 0%, #f59e0b 100%); box-shadow: 0 0 15px rgba(245, 158, 11, 0.8); }
+    .game-hint { 
+        text-align: center; font-size: 15px; color: #ffffff; 
+        background: linear-gradient(135deg, #f59e0b, #ea580c); 
+        padding: 12px 25px; border-radius: 50px; margin: 20px auto; 
+        font-weight: 800; animation: bounceHint 2s infinite; 
+        display: none; box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4); 
+        border: 3px solid rgba(255,255,255,0.3); max-width: fit-content;
+        text-transform: uppercase; letter-spacing: 1px;
+    }
+    @keyframes bounceHint { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); box-shadow: 0 15px 35px rgba(249, 115, 22, 0.6); } }
+    .clickable-pollution { cursor: crosshair !important; transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); animation: dangerPulse 2s infinite ease-in-out; }
+    @keyframes dangerPulse { 0%, 100% { filter: drop-shadow(0 0 5px red); } 50% { filter: drop-shadow(0 0 20px red) brightness(1.2); } }
+    
+    /* LAYER ISOLATION PROTOCOL */
+    .foam-bubbles, .plastic-waste, .toxic-waste, .pestisida-gas { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; transition: 1s ease; pointer-events: none !important; z-index: 10; }
+    .active-pollution { opacity: 1 !important; }
+    
+    /* ABSOLUTE DOMINANCE FOR TARGETS */
+    .bubble, .trash-item, .barrel-air, .p-item { position: absolute; pointer-events: auto !important; z-index: 1000 !important; }
+    .p-item:hover, .trash-item:hover, .barrel-air:hover, .bubble:hover { filter: brightness(1.5) drop-shadow(0 0 25px white) !important; }
+
+    .particle { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 10001; animation: explode 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; box-shadow: 0 0 5px currentColor; }
+    @keyframes explode { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--vx), var(--vy)) scale(0); opacity: 0; } }
+    .confetti { position: fixed; width: 12px; height: 12px; z-index: 10002; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+
+        /* RISING AMBIENT BACKGROUND BUBBLES (VISUALLY PUSHED TO BACKGROUND) */
+        .foam-bubbles .bubble {
+            animation-name: rise;
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in;
+            z-index: 1000 !important;
+            pointer-events: none !important; 
+            opacity: 0.4 !important; /* Pushed back visually */
+            filter: blur(2px) grayscale(0.5); /* Depth of field effect */
+            font-size: 35px !important; /* Smaller than interactive targets */
+        }
+        .foam-bubbles .b1 { animation-delay: 0s !important; }
+        .foam-bubbles .b2 { animation-delay: 1s !important; }
+        .foam-bubbles .b3 { animation-delay: 2.5s !important; }
+        .foam-bubbles .b4 { animation-delay: 1.8s !important; }
+        .foam-bubbles .b5 { animation-delay: 0.5s !important; }
+
+        /* INTERACTIVE FLOATING SOAP TARGETS IN THE MIDDLE (HIGHLY VISIBLE) */
+        .soap-target {
+            position: absolute;
+            font-size: 65px; /* Much larger than background */
+            z-index: 2001 !important; 
+            pointer-events: auto !important;
+            cursor: pointer;
+            filter: drop-shadow(0 0 15px red); /* Force detection */
+        }
+        .st1 { top: 30%; left: 15%; animation: float-trash 6s infinite alternate ease-in-out, dangerPulse 2s infinite ease-in-out; }
+        .st2 { top: 50%; left: 35%; animation: float-trash 5s infinite alternate ease-in-out 1s, dangerPulse 2s infinite ease-in-out 0.5s; }
+        .st3 { top: 40%; left: 55%; animation: float-trash 7s infinite alternate ease-in-out 0.5s, dangerPulse 2s infinite ease-in-out 1s; }
+        .st4 { top: 55%; left: 75%; animation: float-trash 6s infinite alternate ease-in-out 1.5s, dangerPulse 2s infinite ease-in-out 1.5s; }
+        .st5 { top: 35%; left: 90%; animation: float-trash 5s infinite alternate ease-in-out, dangerPulse 2s infinite ease-in-out; }
+
+</style>
+
+
+</head>
+
+<body>
+<a href="index.html" class="back-btn">⬅ Kembali ke Menu</a>
+
+<div class="container">
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- TITLE -->
+<div class="title">
+    <h1>DAMPAK<br>PENCEMARAN AIR</h1>
+    <p>Simulasi Pengaruh Pencemaran terhadap Ekosistem Perairan</p>
+</div>
+
+<!-- MAIN -->
+<div class="main-card">
+
+    <div class="section-title">
+        Pilih Jenis Limbah
+    </div>
+
+    
+    
+
+
+    <div class="health-bar-container">
+        <div class="health-bar-text">Kesehatan Ekosistem: <span id="hp-text">100%</span></div>
+        <div class="health-bar-bg">
+            <div class="health-bar-fill" id="hp-fill"></div>
+        </div>
+    </div>
+
+<div class="button-group">
+
+        <button class="btn" onclick="deterjen()">
+            🧼 Limbah Deterjen
+        </button>
+
+        <button class="btn" onclick="pabrik()">
+            🏭 Limbah Pabrik
+        </button>
+
+        <button class="btn" onclick="plastik()">
+            🛍️ Sampah Plastik
+        </button>
+
+        <button class="btn" onclick="pestisida()">
+            ☠️ Pestisida
+        </button>
+
+        <button class="btn" onclick="resetSimulasi()">
+            🔄 Reset Simulasi
+        </button>
+
+    
+</div>
+<div class="game-hint" id="game-hint">🚨 MISI: KLIK POLUTAN DI LAYAR UNTUK MEMBERSIHKANNYA! 🚀</div>
+
+    <!-- RIVER -->
+    <div class="river" id="river">
+
+        <div class="wave"></div>
+        <div class="wave"></div>
+
+        <!-- FISH -->
+        <div class="fish f1">🐟</div>
+        <div class="fish f2">🐠</div>
+        <div class="fish f3">🐟</div>
+        <div class="fish f4">🐠</div>
+        <div class="fish f5">🐟</div>
+
+        <!-- PLANTS -->
+        <div class="plant p1">🪸</div>
+        <div class="plant p2">🪼</div>
+        <div class="plant p3">🌿</div>
+        <div class="plant p4">🪸</div>
+        <div class="plant p5">🌿</div>
+
+    
+        <!-- POLLUTION ELEMENTS -->
+        <div class="foam-bubbles" id="foam-bubbles">
+            <!-- Ambient rising streams -->
+            <div class="bubble b1">🧼</div>
+            <div class="bubble b2">🫧</div>
+            <div class="bubble b3">🧼</div>
+            <div class="bubble b4">🫧</div>
+            <div class="bubble b5">🧼</div>
+            
+            <!-- Game target elements -->
+            <div class="soap-target st1">🧼</div>
+            <div class="soap-target st2">🫧</div>
+            <div class="soap-target st3">🧼</div>
+            <div class="soap-target st4">🫧</div>
+            <div class="soap-target st5">🧼</div>
+        </div>
+        <div class="plastic-waste" id="plastic-waste">
+            <div class="trash-item t1">🛍️</div><div class="trash-item t2">🥤</div><div class="trash-item t3">🧴</div>
+        </div>
+        <div class="toxic-waste" id="toxic-waste">
+            <div class="barrel-air br1">🛢️</div><div class="barrel-air br2">🛢️</div><div class="barrel-air br3">🛢️</div>
+        </div>
+        <div class="pestisida-gas" id="pestisida-gas">
+            <div class="p-item pi1">🧪</div>
+            <div class="p-item pi2">☠️</div>
+            <div class="p-item pi3">🧴</div>
+        </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="info-box" id="info">
+        Air masih bersih dan ekosistem perairan normal.
+    </div>
+
+<!-- TABLE -->
+    <div class="table-box">
+
+        <h2>Hasil Pengamatan</h2>
+
+        <table>
+
+            <tr>
+                <th>Parameter</th>
+                <th>Hasil</th>
+            </tr>
+
+            <tr>
+                <td>pH Air</td>
+                <td id="ph">7</td>
+            </tr>
+
+            <tr>
+                <td>Kadar Oksigen</td>
+                <td id="oxygen">Tinggi</td>
+            </tr>
+
+            <tr>
+                <td>Kondisi Air</td>
+                <td id="water">Jernih</td>
+            </tr>
+
+            <tr>
+                <td>Kondisi Ikan</td>
+                <td id="fishStatus">Sehat</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+const river = document.getElementById("river");
+const fishes = document.querySelectorAll(".fish");
+
+
+function clearPollution() {
+    document.getElementById("foam-bubbles").classList.remove("active-pollution");
+    document.getElementById("plastic-waste").classList.remove("active-pollution");
+    document.getElementById("toxic-waste").classList.remove("active-pollution");
+    document.getElementById("pestisida-gas").classList.remove("active-pollution");
+}
+
+function deterjen(){
+    setHP(50, true); resetGameElements();
+    
+    clearPollution();
+    document.getElementById('foam-bubbles').classList.add('active-pollution');
+
+    river.className = "river foam";
+
+    document.getElementById("ph").innerHTML = "9";
+    document.getElementById("oxygen").innerHTML = "Menurun";
+    document.getElementById("water").innerHTML = "Berbusa";
+    document.getElementById("fishStatus").innerHTML = "Lemas";
+
+    fishes.forEach(fish=>{
+        fish.classList.remove("dead");
+    });
+
+    document.getElementById("info").innerHTML =
+    "Limbah deterjen menyebabkan air berbusa dan kadar oksigen menurun.";
+
+}
+
+function pabrik(){
+    setHP(40, true); resetGameElements();
+    
+    clearPollution();
+    document.getElementById('toxic-waste').classList.add('active-pollution');
+
+    river.className = "river polluted";
+
+    document.getElementById("ph").innerHTML = "4";
+    document.getElementById("oxygen").innerHTML = "Sangat Rendah";
+    document.getElementById("water").innerHTML = "Hitam Pekat";
+    document.getElementById("fishStatus").innerHTML = "Banyak Mati";
+
+    fishes.forEach(fish=>{
+        fish.classList.add("dead");
+    });
+
+    document.getElementById("info").innerHTML =
+    "Limbah pabrik menyebabkan pencemaran berat dan kematian ikan.";
+
+}
+
+function plastik(){
+    setHP(40, true); resetGameElements();
+    
+    clearPollution();
+    document.getElementById('plastic-waste').classList.add('active-pollution');
+
+    river.className = "river plastic";
+
+    document.getElementById("ph").innerHTML = "7";
+    document.getElementById("oxygen").innerHTML = "Menurun";
+    document.getElementById("water").innerHTML = "Keruh";
+    document.getElementById("fishStatus").innerHTML = "Terganggu";
+
+    fishes.forEach(fish=>{
+        fish.classList.remove("dead");
+    });
+
+    document.getElementById("info").innerHTML =
+    "Sampah plastik mengganggu kehidupan organisme air.";
+
+}
+
+function pestisida(){
+    setHP(20, true); resetGameElements();
+
+    clearPollution();
+    document.getElementById('pestisida-gas').classList.add('active-pollution');
+
+    river.className = "river green";
+
+    document.getElementById("ph").innerHTML = "5";
+    document.getElementById("oxygen").innerHTML = "Rendah";
+    document.getElementById("water").innerHTML = "Hijau";
+    document.getElementById("fishStatus").innerHTML = "Keracunan";
+
+    fishes.forEach(fish=>{
+        fish.classList.remove("dead");
+    });
+
+    document.getElementById("info").innerHTML =
+    "Pestisida merusak rantai makanan dan organisme air.";
+
+}
+
+function resetSimulasi(){
+    // FASE 1: Hilangkan Gelembung & Partikel Seketika (Fade Out 1 detik aktif)
+    clearPollution();
+    
+    // FASE 2: Tunggu 1.2 detik sampai partikel BENAR-BENAR LENYAP dari pandangan, BARULAH bersihkan warna air
+    setTimeout(() => {
+        setHP(100, false, true); resetGameElements();
+        river.className = "river";
+
+    document.getElementById("ph").innerHTML = "7";
+    document.getElementById("oxygen").innerHTML = "Tinggi";
+    document.getElementById("water").innerHTML = "Jernih";
+    document.getElementById("fishStatus").innerHTML = "Sehat";
+
+    fishes.forEach(fish=>{
+        fish.classList.remove("dead");
+    });
+
+    document.getElementById("info").innerHTML =
+    "Air kembali bersih dan ekosistem perairan normal.";
+    }, 1200);
+}
+
+
+// Audio Synthesizer
+function playClickSound() {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(600, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.1);
+        gainNode.gain.setValueAtTime(0.1, ctx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+        osc.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.1);
+    } catch(e) {}
+}
+
+function createFloatingText(e, text, color) {
+    let ft = document.createElement("div");
+    ft.className = "floating-text";
+    ft.innerText = text;
+    ft.style.left = e.clientX + "px";
+    ft.style.top = e.clientY + "px";
+    ft.style.color = color || "white";
+    document.body.appendChild(ft);
+    setTimeout(() => ft.remove(), 1000);
+}
+
+document.addEventListener("click", function(e) {
+    if(e.target.closest('.btn') || e.target.closest('.card') || e.target.closest('.back-btn')) {
+        playClickSound();
+    }
+    let ripple = document.createElement("div");
+    ripple.className = "ripple";
+    ripple.style.left = (e.clientX - 20) + "px";
+    ripple.style.top = (e.clientY - 20) + "px";
+    ripple.style.width = "40px";
+    ripple.style.height = "40px";
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+});
+
+
+document.querySelectorAll('.fish').forEach(el => {
+    el.addEventListener('click', (e) => {
+        let rv = document.getElementById('river');
+        if(rv.classList.contains('foam')) createFloatingText(e, "Perih! 🫧", "#ff9999");
+        else if(rv.classList.contains('plastic')) createFloatingText(e, "Tersedak! 🗑️", "#ff9999");
+        else if(rv.classList.contains('green')) createFloatingText(e, "Pusing... 🤢", "#a8e6cf");
+        else if(rv.classList.contains('polluted')) createFloatingText(e, "Sesak napas! ☠️", "#ff6b6b");
+        else createFloatingText(e, "Segar! 🐟", "#99ccff");
+    });
+});
+
+
+
+
+
+// =================== ULTIMATE GAME LOGIC ===================
+let currentHP = 100;
+
+function createExplosion(x, y, color) {
+    for(let i=0; i<12; i++) {
+        let p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.backgroundColor = color || '#4ade80';
+        let angle = Math.random() * Math.PI * 2;
+        let speed = Math.random() * 60 + 40;
+        p.style.setProperty('--vx', (Math.cos(angle) * speed) + 'px');
+        p.style.setProperty('--vy', (Math.sin(angle) * speed) + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 600);
+    }
+}
+
+function playDamageSound() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        let osc = ctx.createOscillator(); let gain = ctx.createGain();
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(150, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(50, ctx.currentTime + 0.3);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.3);
+    } catch(e) {}
+}
+
+function playPopSound() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(800, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.1);
+    } catch(e) {}
+}
+
+function triggerVictory() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [400, 500, 600, 800].forEach((freq, i) => {
+            let osc = ctx.createOscillator(); let gain = ctx.createGain();
+            osc.frequency.value = freq; osc.connect(gain); gain.connect(ctx.destination);
+            gain.gain.setValueAtTime(0, ctx.currentTime + i*0.1);
+            gain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + i*0.1 + 0.05);
+            gain.gain.linearRampToValueAtTime(0, ctx.currentTime + i*0.1 + 0.15);
+            osc.start(ctx.currentTime + i*0.1); osc.stop(ctx.currentTime + i*0.1 + 0.15);
+        });
+    } catch(e) {}
+    for(let i=0; i<50; i++) {
+        let c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = (Math.random() * window.innerWidth) + 'px';
+        c.style.top = '-20px';
+        c.style.backgroundColor = ['#facc15', '#ef4444', '#3b82f6', '#22c55e', '#a855f7'][Math.floor(Math.random()*5)];
+        c.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        c.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 4000);
+    }
+}
+
+function setHP(val, isDamage = false, isReset = false) {
+    let previousHP = currentHP;
+    currentHP = val;
+    if(currentHP > 100) currentHP = 100;
+    if(window.victoryTimeout) clearTimeout(window.victoryTimeout);
+    const hpText = document.getElementById("hp-text");
+    const hpFill = document.getElementById("hp-fill");
+    if(hpText && hpFill) {
+        hpText.innerText = currentHP + "%";
+        hpFill.style.width = currentHP + "%";
+        hpFill.className = "health-bar-fill";
+        if(currentHP <= 30) hpFill.classList.add("hp-low");
+        else if(currentHP <= 60) hpFill.classList.add("hp-mid");
+        if(isDamage) playDamageSound();
+        
+        const hint = document.getElementById("game-hint");
+        if(currentHP >= 100) {
+            if(hint) hint.style.display = "none";
+            if(previousHP < 100 && !isDamage && !isReset) {
+                window.victoryTimeout = setTimeout(() => {
+                    triggerVictory();
+                    resetSimulasi();
+                }, 100);
+            }
+        } else {
+            if(hint) hint.style.display = "block";
+        }
+    }
+}
+
+function bindCleanAction(selector, hpGain) {
+    document.querySelectorAll(selector).forEach(el => {
+        el.classList.add('clickable-pollution');
+        el.addEventListener('click', function(e) {
+            // GUARANTEE OCCLUSION: Always hide the element immediately on click! Fixes non-disappearing bug.
+            if(this.style.display === "none") return;
+            this.style.display = "none"; 
+
+            // VISUAL JUICE
+            createExplosion(e.clientX, e.clientY);
+            createFloatingText(e, `+${hpGain} HP ✨`, "#4ade80");
+            playPopSound();
+            e.stopPropagation();
+
+            // SMART VICTORY PROTOCOL: Count remaining interactive objects in the layer
+            const allItems = document.querySelectorAll(selector);
+            const remainingItems = Array.from(allItems).filter(i => i.style.display !== "none").length;
+
+            // Increment HP naturally, but strictly cap at 99% UNLESS it's the final absolute element!
+            let calculatedHP = currentHP + hpGain;
+            if(calculatedHP >= 100 && remainingItems > 0) {
+                calculatedHP = 99; // Stay almost full, wait for final clear!
+            }
+            if(remainingItems === 0) {
+                calculatedHP = 100; // THE ABSOLUTE FINAL TRIGGER!
+            }
+
+            setHP(calculatedHP, false, false);
+        });
+    });
+}
+
+function resetGameElements() {
+    document.querySelectorAll('.bubble, .trash-item, .barrel-air, .p-item, .soap-target').forEach(el => {
+        el.style.display = "";
+    });
+}
+
+setTimeout(() => {
+    bindCleanAction('.soap-target', 10); 
+    bindCleanAction('.trash-item', 20);
+    bindCleanAction('.barrel-air', 20);
+    bindCleanAction('.p-item', 30);
+}, 500);
+// ===========================================================
+
+</script>
+
+</body>
+</html>
